@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: visible; font-family: "Montserrat", sans-serif; color: #fff;
+      --pink: #ff2e7e; --neon: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --orange: #ff8a00; --ink: #111; }
+    .c { position: absolute; left: 0; width: 1080px; text-align: center; }
+    /* Hook (Format C): chip 30px, headline 75px two lines (neon / white, 6px black stroke), sub 40px on slanted pink block */
+    .chip { display: inline-block; background: var(--yellow); color: var(--ink); font-family: "Montserrat"; font-weight: 900; font-size: 30px;
+      padding: 6px 18px 8px; border: 4px solid #000; border-radius: 12px; letter-spacing: .02em; }
+    .hl1, .hl2 { display: block; font-family: "Anton"; font-size: 75px; line-height: 1.08; text-transform: uppercase;
+      -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+    .hl1 { color: var(--neon); }
+    .hl2 { color: #fff; }
+    .subb { display: inline-block; background: var(--pink); transform: skewX(-10deg); border: 4px solid #000; border-radius: 10px; padding: 8px 26px 10px; }
+    .subb span { display: inline-block; transform: skewX(10deg); font-family: "Montserrat"; font-weight: 900; font-size: 40px; color: #fff; }
+    /* Pills: user override 30px, centred on screen; Montserrat Black, 4px black outline, icon in a circle */
+    .pill { display: inline-flex; align-items: center; gap: 10px; font-family: "Montserrat"; font-weight: 900; font-size: 30px; line-height: 1.1;
+      padding: 7px 20px 8px 8px; border: 4px solid #000; border-radius: 40px; box-shadow: 0 6px 18px rgba(0,0,0,.35); white-space: nowrap; }
+    .pill svg { width: 36px; height: 36px; flex: none; }
+    .pill.g { background: var(--neon); color: var(--ink); }
+    .pill.y { background: var(--yellow); color: var(--ink); }
+    .pill.k { background: var(--pink); color: #fff; }
+    .pill.r { background: var(--red); color: #fff; }
+    .pill.w { background: #fff; color: var(--ink); }
+    .row1 { top: 900px; } .row2 { top: 970px; } .row3 { top: 1040px; }
+    .ill { top: 730px; height: 150px; }
+    .ill svg { display: block; margin: 0 auto; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-chipw" class="c" style="top:300px"><span id="hook-chip" class="chip">TAHUN 2027 NI!</span></div>
+    <div id="hook-hl" class="c" style="top:372px"><span class="hl1">PLUS SIZE</span><span class="hl2">NAK START BERSENAM?</span></div>
+    <div id="hook-subw" class="c" style="top:570px"><span id="hook-sub" class="subb"><span>KORANG KENA DENGAR NI DULU!</span></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-hl", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+    [[16, -8], [-12, 7], [9, 9], [-6, -5], [4, 3], [-2, -1], [0, 0]].forEach(([x, y], i) => tl.to("#hook-hl", { x, y, duration: 0.05, ease: "none" }, 0.03 + i * 0.05));
+    tl.fromTo("#hook-chip", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 2.52);
+    tl.fromTo("#hook-sub", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 3.48);
+    tl.to(["#hook-chipw", "#hook-hl", "#hook-subw"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 4.88);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
