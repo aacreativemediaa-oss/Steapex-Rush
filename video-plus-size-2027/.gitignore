@@ -3,3 +3,4 @@ assets/footage/
 node_modules/
 renders/work-*/
 renders/.*-transaction-*/
+renders/*.mp4
